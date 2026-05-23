@@ -5,7 +5,7 @@ from flask import Flask, request, jsonify
 app = Flask(__name__)
 
 TOKEN_USAGE_DB = defaultdict(list)
-RATE_LIMIT_MAX = 5
+RATE_LIMIT_MAX = 50
 TIME_WINDOW_SEC = 60
 
 @app.route('/v1/engines/copilot-codex/completions', methods=['POST'])
