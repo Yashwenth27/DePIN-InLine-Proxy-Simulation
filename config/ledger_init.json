@@ -1,0 +1,13 @@
+{
+  "users": {
+    "user_a": {"balance_depi": 100.0, "status": "active"},
+    "user_b": {"balance_depi": 5.0, "status": "active"},
+    "user_c": {"balance_depi": 5.0, "status": "active"},
+    "user_d": {"balance_depi": 5.0, "status": "active"}
+  },
+  "token_leases": {
+    "lease_01": {"lender": "user_b", "borrower": "user_a", "token_string": "ghu_LENDER_USER_B_XXXX", "rate_per_req": 0.1, "status": "active"},
+    "lease_02": {"lender": "user_c", "borrower": "user_a", "token_string": "ghu_LENDER_USER_C_YYYY", "rate_per_req": 0.1, "status": "active"},
+    "lease_03": {"lender": "user_d", "borrower": "user_a", "token_string": "ghu_LENDER_USER_D_ZZZZ", "rate_per_req": 0.1, "status": "active"}
+  }
+}
