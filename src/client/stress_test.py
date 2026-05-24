@@ -19,14 +19,18 @@ async def fire(session, semaphore, name, use_proxy):
                 # Try to extract advanced fields from response headers (DePIN scenario)
                 swap_lat = resp.headers.get("X-Swap-Latency-Ms", None)
                 total_lat = resp.headers.get("X-Total-Latency-Ms", None)
+                server_lat = resp.headers.get("X-Server-Latency-Ms", None)
+                proxy_proc = resp.headers.get("X-Proxy-Processing-Ms", None)
                 # If not present, set to 0 (Baseline)
                 swap_lat = float(swap_lat) if swap_lat is not None else 0.0
                 total_lat = float(total_lat) if total_lat is not None else 0.0
+                server_lat = float(server_lat) if server_lat is not None else 0.0
+                proxy_proc = float(proxy_proc) if proxy_proc is not None else 0.0
                 if status == 429:
                     await asyncio.sleep(2) # Simulated backoff penalty
-                return [name, status, rtt, swap_lat, total_lat]
+                return [name, status, rtt, swap_lat, total_lat, server_lat, proxy_proc]
         except:
-            return [name, 500, 0, 0.0, 0.0]
+            return [name, 500, 0, 0.0, 0.0, 0.0, 0.0]
 
 async def main():
     os.makedirs("data/raw", exist_ok=True)
@@ -42,7 +46,7 @@ async def main():
         res_d = await asyncio.gather(*depin)
         with open(OUTPUT, "w", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["scenario", "status", "rtt_ms", "X-Swap-Latency-Ms", "X-Total-Latency-Ms"])
+            w.writerow(["scenario", "status", "rtt_ms", "X-Swap-Latency-Ms", "X-Total-Latency-Ms", "X-Server-Latency-Ms", "X-Proxy-Processing-Ms"])
             w.writerows(res_b + res_d)
     print(f"[✓] Data saved to {OUTPUT}")
 
